@@ -1,4 +1,4 @@
-Stateful Drool Rule
+Stateful Drools Rule
 ----------------------
 **This project demonstrates how to integrate Drools Rule Engine with Spring Boot using a stateful KieSession.**
 
