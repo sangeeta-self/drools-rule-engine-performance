@@ -1,26 +1,44 @@
 package rules
 
 import com.insurance.pricing.model.Policy
+import com.insurance.pricing.model.RiskProfile
 
 rule "Initialize Premium"
+salience 100
 when
     $p : Policy()
 then
     $p.setFinalPremium($p.getBasePremium());
+    System.out.println("Initialize fired");
 end
 
-rule "Senior Loading"
+rule "Senior Risk Upgrade"
 when
     $p : Policy(age > 60)
+    $r : RiskProfile()
 then
-    $p.setFinalPremium($p.getFinalPremium() + 2000);
+    $r.setRiskLevel("HIGH");
+    update($r);
+    System.out.println("Senior → Risk HIGH");
 end
 
-rule "Smoker Loading"
+rule "Smoker Risk Upgrade"
 when
     $p : Policy(smoker == true)
+    $r : RiskProfile()
 then
-    $p.setFinalPremium($p.getFinalPremium() + 3000);
+    $r.setRiskLevel("HIGH");
+    update($r);
+    System.out.println("Smoker → Risk HIGH");
+end
+
+rule "High Risk Loading"
+when
+    $p : Policy()
+    $r : RiskProfile(riskLevel == "HIGH")
+then
+    $p.setFinalPremium($p.getFinalPremium() + 4000);
+    System.out.println("High Risk loading added");
 end
 
 rule "Tier1 Loading"
@@ -28,4 +46,5 @@ when
     $p : Policy(cityTier == "Tier1")
 then
     $p.setFinalPremium($p.getFinalPremium() + 1000);
+    System.out.println("Tier1 loading added");
 end
