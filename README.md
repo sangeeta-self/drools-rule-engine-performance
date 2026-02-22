@@ -1,3 +1,5 @@
+Stateful Drool Rule
+----------------------
 **This project demonstrates how to integrate Drools Rule Engine with Spring Boot using a stateful KieSession.**
 
 The example models an insurance premium calculation engine where:
